@@ -4,7 +4,17 @@ import {
     IonLabel,
     IonModal,
     IonList,
+    IonIcon,
+    IonButton,
 } from "@ionic/react";
+
+import {
+    personOutline,
+    trophyOutline,
+    heartOutline,
+    diceOutline,
+    addCircleOutline,
+} from "ionicons/icons";
 
 import { useTranslation } from "react-i18next";
 import "./MenuSheet.css";
@@ -38,33 +48,40 @@ const MenuSheet: React.FC<MenuSheetProps> = ({
                         }
                         onClick={onClose}
                     >
+                        <IonIcon slot="start" icon={personOutline} />
                         <IonLabel>
-                            👤 {t("nav.profile")}
+                            {t("nav.profile")}
                         </IonLabel>
                     </IonItem>
 
                     <IonItem button routerLink="/leaderboard">
+                        <IonIcon slot="start" icon={trophyOutline} />
                         <IonLabel>
-                            🏆 {t("nav.leaderboard")}
+                            {t("nav.leaderboard")}
                         </IonLabel>
                     </IonItem>
 
                     <IonItem button>
+                        <IonIcon slot="start" icon={heartOutline} />
                         <IonLabel>
-                            ❤️ {t("nav.favorites")}
+                            {t("nav.favorites")}
                         </IonLabel>
                     </IonItem>
 
                     <IonItem button>
+                        <IonIcon slot="start" icon={diceOutline} />
                         <IonLabel>
-                            🎲 {t("nav.randomizer")}
+                            {t("nav.randomizer")}
                         </IonLabel>
                     </IonItem>
 
                     <IonItem button routerLink="/add">
-                        <IonLabel>
-                            ➕ {t("nav.add")}
-                        </IonLabel>
+                        <IonButton expand="block" routerLink="/add" className="add-bench-button">
+                            <IonIcon slot="start" icon={addCircleOutline} />
+                            <IonLabel>
+                                {t("nav.add")}
+                            </IonLabel>
+                        </IonButton>
                     </IonItem>
                 </IonList>
             </IonContent>
