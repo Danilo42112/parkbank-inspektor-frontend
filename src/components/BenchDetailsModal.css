@@ -41,18 +41,19 @@
 }
 
 .bench-image {
-  width: 180px;
-  height: 100px;
+  width: 30%;
+  max-width: 140px;
+
+  aspect-ratio: 4 / 3;
 
   object-fit: cover;
 
-  border-radius: 16px;
+  border-radius: 12px;
 
   flex-shrink: 0;
-
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.25);
 }
+
+
 .section-divider {
   margin: 16px 0;
 
@@ -119,4 +120,13 @@ ion-modal::part(content) {
   );
 
   line-height: 1.5;
+}
+@media (max-width: 450px) {
+  .bench-image {
+    width: 25%;
+  }
+
+  .bench-name {
+    font-size: 1.4rem;
+  }
 }
