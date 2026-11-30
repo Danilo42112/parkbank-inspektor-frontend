@@ -44,5 +44,8 @@
   },
   "profile": {
     "title": "Profil"
+  },
+  "favorites": {
+    "title": "Favoriten"
   }
 }

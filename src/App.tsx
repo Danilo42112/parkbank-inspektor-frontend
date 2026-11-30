@@ -24,6 +24,7 @@ import LeaderboardPage from "./pages/LeaderboardPage";
 import AddBenchPage from "./pages/AddBenchPage";
 import ProfilePage from "./pages/ProfilePage";
 import LoginPage from "./pages/LoginPage";
+import FavoritesPage from "./pages/FavoritesPage";
 
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/react/css/core.css";
@@ -57,19 +58,20 @@ const App: React.FC = () => {
   return (
     <IonApp>
       <IonReactRouter>
-          <IonRouterOutlet>
-            {/* Hauptseiten */}
-            <Route path="/map" element={<MapPage />} />
-            <Route path="/leaderboard" element={<LeaderboardPage />} />
-            <Route path="/add" element={<AddBenchPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+        <IonRouterOutlet>
+          {/* Hauptseiten */}
+          <Route path="/map" element={<MapPage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/add" element={<AddBenchPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
 
-            {/* Login-Seite */}
-            <Route path="/login" element={<LoginPage />} />
+          {/* Login-Seite */}
+          <Route path="/login" element={<LoginPage />} />
 
-            {/* Standard-Weiterleitung */}
-            <Route path="/" element={<Navigate to="/map" replace />} />
-          </IonRouterOutlet>
+          {/* Standard-Weiterleitung */}
+          <Route path="/" element={<Navigate to="/map" replace />} />
+        </IonRouterOutlet>
       </IonReactRouter>
     </IonApp>
   );

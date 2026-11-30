@@ -54,28 +54,28 @@ const MenuSheet: React.FC<MenuSheetProps> = ({
                         </IonLabel>
                     </IonItem>
 
-                    <IonItem button routerLink="/leaderboard">
+                    <IonItem button routerLink="/leaderboard" onClick={onClose}>
                         <IonIcon slot="start" icon={trophyOutline} />
                         <IonLabel>
                             {t("nav.leaderboard")}
                         </IonLabel>
                     </IonItem>
 
-                    <IonItem button>
+                    <IonItem button routerLink="/favorites" onClick={onClose}>
                         <IonIcon slot="start" icon={heartOutline} />
                         <IonLabel>
                             {t("nav.favorites")}
                         </IonLabel>
                     </IonItem>
 
-                    <IonItem button>
+                    <IonItem button onClick={onClose}>
                         <IonIcon slot="start" icon={diceOutline} />
                         <IonLabel>
                             {t("nav.randomizer")}
                         </IonLabel>
                     </IonItem>
 
-                    <IonItem button routerLink="/add">
+                    <IonItem button routerLink="/add" onClick={onClose}>
                         <IonButton expand="block" routerLink="/add" className="add-bench-button">
                             <IonIcon slot="start" icon={addCircleOutline} />
                             <IonLabel>
