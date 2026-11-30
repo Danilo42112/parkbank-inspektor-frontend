@@ -32,7 +32,15 @@
     "title": "Leaderboard"
   },
   "add": {
-    "title": "Add Bench"
+    "title": "Add Bench",
+    "benchName": "Bench Name",
+    "benchNamePlaceholder": "e.g. Canal View",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe the bench...",
+    "trashCan": "Trash can available",
+    "toilet": "Toilet nearby",
+    "photo": "Add Photo",
+    "save": "Save Bench"
   },
   "profile": {
     "title": "Profile"

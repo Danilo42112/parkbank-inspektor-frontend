@@ -32,7 +32,15 @@
     "title": "Bestenliste"
   },
   "add": {
-    "title": "Neue Bank"
+    "title": "Bank hinzufügen",
+    "benchName": "Name der Bank",
+    "benchNamePlaceholder": "z.B. Stadtkanal",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Beschreibe die Parkbank...",
+    "trashCan": "Mülleimer vorhanden",
+    "toilet": "WC in der Nähe",
+    "photo": "Foto hinzufügen",
+    "save": "Bank speichern"
   },
   "profile": {
     "title": "Profil"

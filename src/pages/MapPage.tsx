@@ -7,22 +7,19 @@ import {
   IonTitle,
   IonToolbar,
   IonModal,
+  IonFab,
+  IonFabButton,
+  IonIcon
 } from "@ionic/react";
-
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-
+import L from "leaflet";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+
 import "leaflet/dist/leaflet.css";
 import "./MapPage.css";
-import { useState } from "react";
-
 import { menuOutline } from "ionicons/icons";
-import { IonFab, IonFabButton, IonIcon } from "@ionic/react";
-
 import MenuSheet from "../components/MenuSheet";
-
-import { useEffect } from "react";
-import L from "leaflet";
 import benchMarker from "../assets/icons/bench-marker.png";
 import BenchDetailsModal from "../components/BenchDetailsModal";
 // Funktion, um die Größe der Karte zu aktualisieren, wenn die Seite geladen wird
