@@ -10,8 +10,9 @@
   },
   "login": {
     "title": "Sign In",
+    "subtitle": "Discover and rate park benches near you.",
     "googleButton": "Sign in with Google",
-    "guest": "Continue as guest"
+    "guest": "Continue as Guest"
   },
   "map": {
     "title": "Park Bench Inspector"

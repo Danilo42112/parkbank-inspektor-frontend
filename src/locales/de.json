@@ -10,8 +10,9 @@
   },
   "login": {
     "title": "Anmeldung",
+    "subtitle": "Entdecke und bewerte Parkbänke in deiner Umgebung.",
     "googleButton": "Mit Google anmelden",
-    "guest": "Ohne Anmeldung fortfahren"
+    "guest": "Als Gast fortfahren"
   },
   "map": {
     "title": "Parkbank-Inspektor"

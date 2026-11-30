@@ -1,0 +1,67 @@
+.login-container {
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #0d1628,
+    #1f2940
+  );
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+
+  border-radius: 24px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.logo-container {
+  font-size: 4rem;
+
+  text-align: center;
+
+  margin-bottom: 10px;
+}
+
+.app-title {
+  text-align: center;
+
+  font-size: 2rem;
+  font-weight: bold;
+
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+
+  opacity: 0.8;
+
+  margin-bottom: 30px;
+}
+
+.google-button {
+  margin-bottom: 15px;
+
+  --border-radius: 14px;
+
+  min-height: 52px;
+
+  font-weight: 600;
+}
+
+.guest-button {
+  --border-radius: 14px;
+
+  min-height: 52px;
+}
