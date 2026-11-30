@@ -14,6 +14,17 @@
     "googleButton": "Mit Google anmelden",
     "guest": "Als Gast fortfahren"
   },
+  "bench": {
+    "trashCan": "Mülleimer",
+    "toilet": "WC",
+    "evaluation": "Bewertung",
+    "outlook": "Aussicht",
+    "condition": "Zustand",
+    "cleanliness": "Sauberkeit",
+    "reviews": "Bewertungen",
+    "ranking": "Platzierung",
+    "comment": "Kommentar"
+  },
   "map": {
     "title": "Parkbank-Inspektor"
   },

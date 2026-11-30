@@ -24,6 +24,7 @@ import MenuSheet from "../components/MenuSheet";
 import { useEffect } from "react";
 import L from "leaflet";
 import benchMarker from "../assets/icons/bench-marker.png";
+import BenchDetailsModal from "../components/BenchDetailsModal";
 // Funktion, um die Größe der Karte zu aktualisieren, wenn die Seite geladen wird
 function ResizeMap() {
   const map = useMap();
@@ -192,100 +193,11 @@ const MapPage: React.FC = () => {
           onClose={() => setMenuOpen(false)} />
 
         {/** Modal, das die Informationen der ausgewählten Bank anzeigt mit Bewertungen und Bild */}
-        <IonModal
+        <BenchDetailsModal
           isOpen={isModalOpen}
-          onDidDismiss={() => setIsModalOpen(false)}
-          breakpoints={[0, 0.35, 0.75]}
-          initialBreakpoint={0.35}
-        >
-          <IonContent className="ion-padding">
-            {selectedBench && (
-              <>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                    marginBottom: "16px",
-                  }}
-                >
-                  <div style={{ flex: 1 }}>
-                    <h2>{selectedBench.name}</h2>
-
-                    <p>
-                      {selectedBench.trashCan
-                        ? "🗑️"
-                        : "❌"}
-                      {" "}
-                      Trash Can
-                    </p>
-
-                    <p>
-                      {selectedBench.toilet
-                        ? "🚻"
-                        : "❌"}
-                      {" "}
-                      WC
-                    </p>
-                  </div>
-
-                  <img
-                    src={selectedBench.image}
-                    alt={selectedBench.name}
-                    style={{
-                      width: "120px",
-                      height: "80px",
-                      objectFit: "cover",
-                      borderRadius: "8px",
-                    }}
-                  />
-                </div>
-
-                <h3>Evaluation</h3>
-
-                <p>
-                  View:
-                  {" ⭐".repeat(
-                    selectedBench.outlook
-                  )}
-                </p>
-
-                <p>
-                  Condition:
-                  {" ⭐".repeat(
-                    selectedBench.condition
-                  )}
-                </p>
-
-                <p>
-                  Cleanliness:
-                  {" ⭐".repeat(
-                    selectedBench.cleanliness
-                  )}
-                </p>
-
-                <hr />
-
-                <p>
-                  Evaluations:
-                  {" "}
-                  {selectedBench.reviews}
-                </p>
-
-                <p>
-                  Ranking:
-                  {" "}
-                  #{selectedBench.ranking}
-                </p>
-
-                <hr />
-
-                <h3>Comment</h3>
-
-                <p>{selectedBench.comment}</p>
-              </>
-            )}
-          </IonContent>
-        </IonModal>
+          onClose={() => setIsModalOpen(false)}
+          selectedBench={selectedBench}
+        />
       </IonContent>
     </IonPage>
   );
