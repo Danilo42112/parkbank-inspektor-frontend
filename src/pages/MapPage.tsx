@@ -44,7 +44,7 @@ const MapPage: React.FC = () => {
       i18n.language === "de" ? "en" : "de"
     );
   };
-  // Beispiel Bänke, die auf der Karte angezeigt werden
+  // Beispiel Bänke, die auf der Karte angezeigt werden, für die Demo
   const benches = [
     {
       id: 1,
@@ -167,6 +167,7 @@ const MapPage: React.FC = () => {
             />
           ))}
         </MapContainer>
+        {/** Menü-Sheet, das beim Klicken auf die Menü-Schaltfläche geöffnet wird */}
         <IonFab
           vertical="bottom"
           horizontal="start"
