@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "map": "Karte",
+    "leaderboard": "Bestenliste",
+    "add": "Bank hinzufügen",
+    "profile": "Profil",
+    "favorites": "Favoriten",
+    "randomizer": "Zufällige Bank",
+    "close": "Schließen"
+  },
+  "login": {
+    "title": "Anmeldung",
+    "googleButton": "Mit Google anmelden",
+    "guest": "Ohne Anmeldung fortfahren"
+  },
+  "map": {
+    "title": "Parkbank-Inspektor"
+  },
+  "leaderboard": {
+    "title": "Bestenliste"
+  },
+  "add": {
+    "title": "Neue Bank"
+  },
+  "profile": {
+    "title": "Profil"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "nav": {
+    "map": "Map",
+    "leaderboard": "Leaderboard",
+    "add": "Add Bench",
+    "profile": "User",
+    "favorites": "Favorites",
+    "randomizer": "Randomizer",
+    "close": "Close"
+  },
+  "login": {
+    "title": "Sign In",
+    "googleButton": "Sign in with Google",
+    "guest": "Continue as guest"
+  },
+  "map": {
+    "title": "Park Bench Inspector"
+  },
+  "leaderboard": {
+    "title": "Leaderboard"
+  },
+  "add": {
+    "title": "Add Bench"
+  },
+  "profile": {
+    "title": "Profile"
+  }
+}
