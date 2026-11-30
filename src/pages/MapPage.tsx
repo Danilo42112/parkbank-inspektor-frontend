@@ -11,7 +11,7 @@ import {
 
 import { useTranslation } from "react-i18next";
 
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "./MapPage.css";
 import { useState } from "react";
@@ -22,7 +22,8 @@ import { IonFab, IonFabButton, IonIcon } from "@ionic/react";
 import MenuSheet from "../components/MenuSheet";
 
 import { useEffect } from "react";
-import { useMap } from "react-leaflet";
+import L from "leaflet";
+import benchMarker from "../assets/icons/bench-marker.png";
 // Funktion, um die Größe der Karte zu aktualisieren, wenn die Seite geladen wird
 function ResizeMap() {
   const map = useMap();
@@ -123,6 +124,13 @@ const MapPage: React.FC = () => {
   // State für das Menü-Sheet
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const benchIcon = L.icon({
+    iconUrl: benchMarker,
+
+    iconSize: [40, 40],
+    iconAnchor: [20, 40],
+    popupAnchor: [0, -40],
+  });
 
   return (
     <IonPage>
@@ -158,6 +166,7 @@ const MapPage: React.FC = () => {
             <Marker
               key={bench.id}
               position={[bench.lat, bench.lng]}
+              icon={benchIcon}
               eventHandlers={{
                 click: () => {
                   setSelectedBench(bench);
