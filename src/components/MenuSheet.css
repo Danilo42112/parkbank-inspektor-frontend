@@ -1,42 +1,42 @@
 .menu-sheet {
-  --height: 320px;
+    --height: auto;
 
-  align-items: flex-end;
-  justify-content: flex-start;
+    align-items: flex-end;
+    justify-content: flex-start;
 }
 
 .menu-sheet::part(content) {
-  position: absolute;
+    position: absolute;
 
-  bottom: 80px;
-  left: 16px;
+    bottom: 80px;
+    left: 4vw;
 
-  width: 280px;
-  height: 320px;
+    width: 90vw;
+    max-width: 360px;
+    height: auto;
 
-  backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 
-  border-radius: 20px;
+    border-radius: 20px;
 
-  overflow: hidden;
+    overflow: hidden;
 
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .add-bench-button {
-  width:100%;
-  min-height: 34px;
+    width: 90%;
+    margin: 10px auto;
+    min-height: 35px;
 
-  --background: linear-gradient(
-    135deg,
-    #3881ffb3,
-    #5c8dff
-  );
+    --background: linear-gradient(135deg,
+            #3881ffb3,
+            #5c8dff);
 
-  --border-radius: 4px;
+    --border-radius: 12px;
 
-  font-size: 1.2rem;
-  font-weight: 700;
+    font-size: 1.2rem;
+    font-weight: 700;
 
-  text-transform: none;
+    text-transform: none;
 }
