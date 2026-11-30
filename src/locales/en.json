@@ -43,7 +43,15 @@
     "save": "Save Bench"
   },
   "profile": {
-    "title": "Profile"
+    "title": "Profile",
+    "role": "Park Bench Inspector",
+    "statistics": "Statistics",
+    "comments": "Comments",
+    "ratings": "Ratings",
+    "favorites": "Favorites",
+    "average": "Average Rating",
+    "logout": "Logout",
+    "addBench": "Add Bench"
   },
   "favorites": {
     "title": "Favorites"

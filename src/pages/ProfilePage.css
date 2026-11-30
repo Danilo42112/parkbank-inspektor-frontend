@@ -1,0 +1,59 @@
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+}
+
+.section-title {
+  margin-bottom: 16px;
+}
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 12px;
+}
+
+.stats-grid ion-card {
+  margin: 0;
+
+  text-align: center;
+
+  border-radius: 16px;
+}
+
+.stats-grid h1 {
+  margin: 0;
+
+  font-size: 2rem;
+}
+
+.stats-grid p {
+  margin-top: 8px;
+}
+
+.action-buttons {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 40px;
+
+  gap: 12px;
+}
+
+.action-buttons ion-button {
+  flex: 1;
+
+  min-height: 54px;
+}

@@ -43,7 +43,15 @@
     "save": "Bank speichern"
   },
   "profile": {
-    "title": "Profil"
+    "title": "Profil",
+    "role": "Parkbank-Inspektor",
+    "statistics": "Statistiken",
+    "comments": "Kommentare",
+    "ratings": "Bewertungen",
+    "favorites": "Favoriten",
+    "average": "Ø Bewertung",
+    "logout": "Abmelden",
+    "addBench": "Bank hinzufügen"
   },
   "favorites": {
     "title": "Favoriten"
