@@ -134,8 +134,8 @@ const MapPage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
+      <IonHeader className="map-header">
+        <IonToolbar className="map-toolbar">
           <IonTitle>{t("map.title")}</IonTitle>
 
           <IonButtons slot="end">
