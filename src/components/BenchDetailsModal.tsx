@@ -39,38 +39,25 @@ const BenchDetailsModal: React.FC<Props> = ({
             isOpen={isOpen}
             onDidDismiss={onClose}
             breakpoints={[0, 0.4, 0.8]}
-            initialBreakpoint={0.4}
-        >
+            initialBreakpoint={0.4}>
             <IonContent className="ion-padding">
                 {selectedBench && (
                     <>
                         {/* Kopfbereich */}
                         <div className="bench-header">
                             <div className="bench-info">
-                                <h2 className="bench-name">
-                                    {selectedBench.name}
-                                </h2>
-
+                                <h2 className="bench-name">{selectedBench.name}</h2>
                                 <div className="icon-row">
                                     {selectedBench.trashCan && (
-                                        <span title={t("bench.trashCan")}>
-                                            🗑️
-                                        </span>
+                                        <span title={t("bench.trashCan")}>🗑️</span>
                                     )}
-
                                     {selectedBench.toilet && (
-                                        <span title={t("bench.toilet")}>
-                                            🚻
-                                        </span>
+                                        <span title={t("bench.toilet")}>🚻</span>
                                     )}
                                 </div>
                             </div>
 
-                            <img
-                                src={selectedBench.image}
-                                alt={selectedBench.name}
-                                className="bench-image"
-                            />
+                            <img src={selectedBench.image} alt={selectedBench.name} className="bench-image" />
                         </div>
 
                         <div className="section-divider" />
@@ -80,23 +67,17 @@ const BenchDetailsModal: React.FC<Props> = ({
 
                         <p>
                             {t("bench.outlook")}:
-                            {" ⭐".repeat(
-                                selectedBench.outlook
-                            )}
+                            {" ⭐".repeat(selectedBench.outlook)}
                         </p>
 
                         <p>
                             {t("bench.condition")}:
-                            {" ⭐".repeat(
-                                selectedBench.condition
-                            )}
+                            {" ⭐".repeat(selectedBench.condition)}
                         </p>
 
                         <p>
                             {t("bench.cleanliness")}:
-                            {" ⭐".repeat(
-                                selectedBench.cleanliness
-                            )}
+                            {" ⭐".repeat(selectedBench.cleanliness)}
                         </p>
 
                         <div className="section-divider" />
@@ -105,17 +86,13 @@ const BenchDetailsModal: React.FC<Props> = ({
 
                         <div className="stats-row">
                             <div className="stat-card">
-                                <strong>
-                                    {selectedBench.reviews}
-                                </strong>
+                                <strong>{selectedBench.reviews}</strong>
                                 <br />
                                 {t("bench.reviews")}
                             </div>
 
                             <div className="stat-card">
-                                <strong>
-                                    #{selectedBench.ranking}
-                                </strong>
+                                <strong>#{selectedBench.ranking}</strong>
                                 <br />
                                 {t("bench.ranking")}
                             </div>
