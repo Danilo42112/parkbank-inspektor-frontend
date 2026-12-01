@@ -136,7 +136,6 @@ const MapPage: React.FC = () => {
       alert("Geolocation wird nicht unterstützt.");
       return;
     }
-
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setUserPosition([
@@ -196,13 +195,14 @@ const MapPage: React.FC = () => {
               }}
             />
           ))}
-          {/**Mein Standort Button */}
+          {/**Standort Pin auf der Karte */}
           <LocationMarker position={userPosition} />
           {userPosition && (
             <Marker position={userPosition}>
               <Popup>Dein Standort</Popup>
             </Marker>
           )}
+          {/**Mein Standort Button */}
           <IonFab vertical="bottom" horizontal="end" slot="fixed">
             <IonFabButton onClick={getCurrentLocation}>
               <IonIcon icon={locateOutline} />

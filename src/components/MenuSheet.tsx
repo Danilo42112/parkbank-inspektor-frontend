@@ -6,6 +6,9 @@ import {
     IonList,
     IonIcon,
     IonButton,
+    IonFab,
+    IonFabList,
+    IonFabButton,
 } from "@ionic/react";
 
 import {
@@ -14,6 +17,7 @@ import {
     heartOutline,
     diceOutline,
     addCircleOutline,
+    menuOutline,
 } from "ionicons/icons";
 
 import { useTranslation } from "react-i18next";
@@ -32,14 +36,19 @@ const MenuSheet: React.FC<MenuSheetProps> = ({
     // Simulierte Authentifizierung (für die Demo)
     const isLoggedIn = false;
     return (
-        <IonModal
-            isOpen={isOpen}
-            onDidDismiss={onClose}
-            className="menu-sheet"
+        <IonFab
+            vertical="bottom"
+            horizontal="start"
+            slot="fixed"
         >
-            <IonContent>
-                <IonList>
-                    <IonItem
+            <IonFabButton>
+                <IonIcon icon={menuOutline} />
+            </IonFabButton>
+
+            <IonFabList side="top" >
+
+                <IonFabButton routerLink="/profile">
+                   <IonItem 
                         button
                         routerLink={
                             isLoggedIn
@@ -47,45 +56,31 @@ const MenuSheet: React.FC<MenuSheetProps> = ({
                                 : "/login"
                         }
                         onClick={onClose}
-                    >
-                        <IonIcon slot="start" icon={personOutline} />
-                        <IonLabel>
-                            {t("nav.profile")}
-                        </IonLabel>
-                    </IonItem>
+                        >
+                            
 
-                    <IonItem button routerLink="/leaderboard" onClick={onClose}>
-                        <IonIcon slot="start" icon={trophyOutline} />
-                        <IonLabel>
-                            {t("nav.leaderboard")}
-                        </IonLabel>
                     </IonItem>
+                    <IonIcon icon={personOutline} />
+                </IonFabButton>
 
-                    <IonItem button routerLink="/favorites" onClick={onClose}>
-                        <IonIcon slot="start" icon={heartOutline} />
-                        <IonLabel>
-                            {t("nav.favorites")}
-                        </IonLabel>
-                    </IonItem>
+                <IonFabButton routerLink="/leaderboard">
+                    <IonIcon icon={trophyOutline} />
+                </IonFabButton>
 
-                    <IonItem button onClick={onClose}>
-                        <IonIcon slot="start" icon={diceOutline} />
-                        <IonLabel>
-                            {t("nav.randomizer")}
-                        </IonLabel>
-                    </IonItem>
+                <IonFabButton routerLink="/favorites">
+                    <IonIcon icon={heartOutline} />
+                </IonFabButton>
 
-                    <IonItem button routerLink="/add" onClick={onClose}>
-                        <IonButton expand="block" routerLink="/add" className="add-bench-button">
-                            <IonIcon slot="start" icon={addCircleOutline} />
-                            <IonLabel>
-                                {t("nav.add")}
-                            </IonLabel>
-                        </IonButton>
-                    </IonItem>
-                </IonList>
-            </IonContent>
-        </IonModal>
+                <IonFabButton>
+                    <IonIcon icon={diceOutline} />
+                </IonFabButton>
+
+                <IonFabButton routerLink="/add">
+                    <IonIcon icon={addCircleOutline} />
+                </IonFabButton>
+
+            </IonFabList>
+        </IonFab>
     );
 };
 

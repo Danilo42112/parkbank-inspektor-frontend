@@ -40,3 +40,50 @@
 
     text-transform: none;
 }
+.fab-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fab-label {
+  background: rgba(20, 20, 20, 0.9);
+  color: white;
+
+  padding: 8px 12px;
+
+  border-radius: 12px;
+
+  white-space: nowrap;
+
+  font-size: 0.9rem;
+}
+.extended-fab {
+  width: auto !important;
+
+  min-width: 180px;
+
+  border-radius: 16px !important;
+
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+
+  gap: 12px;
+
+  padding: 0 16px;
+
+  --background: rgba(30, 30, 30, 0.95);
+
+  overflow: visible !important;
+}
+
+.extended-fab-label {
+  color: white;
+
+  font-size: 0.95rem;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
