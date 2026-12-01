@@ -15,6 +15,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import L from "leaflet";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { locateOutline } from "ionicons/icons";
 
 import "leaflet/dist/leaflet.css";
 import "./MapPage.css";
@@ -25,19 +26,33 @@ import BenchDetailsModal from "../components/BenchDetailsModal";
 // Funktion, um die Größe der Karte zu aktualisieren, wenn die Seite geladen wird
 function ResizeMap() {
   const map = useMap();
-
   useEffect(() => {
     setTimeout(() => {
       map.invalidateSize();
     }, 100);
   }, [map]);
+  return null;
+}
+// Bestimmt wo der User ist
+function LocationMarker({
+  position,
+}: {
+  position: [number, number] | null;
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (position) {
+      map.setView(position, 16);
+    }
+  }, [position, map]);
 
   return null;
 }
+
 //Sprache wechseln
 const MapPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-
   const toggleLanguage = () => {
     i18n.changeLanguage(
       i18n.language === "de" ? "en" : "de"
@@ -48,49 +63,33 @@ const MapPage: React.FC = () => {
     {
       id: 1,
       name: "Marienberg Aussichtspunkt",
-
       lat: 52.4185,
       lng: 12.5450,
-
-      image:
-        "https://picsum.photos/300/200",
-
+      image: "https://picsum.photos/300/200",
       trashCan: true,
       toilet: true,
-
       outlook: 5,
       condition: 4,
       cleanliness: 5,
-
       reviews: 27,
       ranking: 1,
-
-      comment:
-        "Schöne Aussicht über Brandenburg."
+      comment: "Schöne Aussicht über Brandenburg."
     },
 
     {
       id: 2,
       name: "Stadtkanal",
-
       lat: 52.4125,
       lng: 12.5316,
-
-      image:
-        "https://picsum.photos/301/200",
-
+      image: "https://picsum.photos/301/200",
       trashCan: true,
       toilet: false,
-
       outlook: 4,
       condition: 4,
       cleanliness: 3,
-
       reviews: 12,
       ranking: 4,
-
-      comment:
-        "Direkt am Wasser."
+      comment: "Direkt am Wasser."
     },
     {
       id: 3,
@@ -121,14 +120,38 @@ const MapPage: React.FC = () => {
 
   // State für das Menü-Sheet
   const [menuOpen, setMenuOpen] = useState(false);
-
+// Bank Icons auf der Karte
   const benchIcon = L.icon({
     iconUrl: benchMarker,
-
     iconSize: [40, 40],
     iconAnchor: [20, 40],
     popupAnchor: [0, -40],
   });
+// Fragt die Position des Users ab
+  const [userPosition, setUserPosition] = useState<
+    [number, number] | null
+  >(null);
+  const getCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      alert("Geolocation wird nicht unterstützt.");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserPosition([
+          position.coords.latitude,
+          position.coords.longitude,
+        ]);
+      },
+      () => {
+        alert(
+          "Standort konnte nicht ermittelt werden."
+        );
+      }
+    );
+  };
+
 
   return (
     <IonPage>
@@ -173,7 +196,20 @@ const MapPage: React.FC = () => {
               }}
             />
           ))}
+          {/**Mein Standort Button */}
+          <LocationMarker position={userPosition} />
+          {userPosition && (
+            <Marker position={userPosition}>
+              <Popup>Dein Standort</Popup>
+            </Marker>
+          )}
+          <IonFab vertical="bottom" horizontal="end" slot="fixed">
+            <IonFabButton onClick={getCurrentLocation}>
+              <IonIcon icon={locateOutline} />
+            </IonFabButton>
+          </IonFab>
         </MapContainer>
+
         {/** Menü-Sheet, das beim Klicken auf die Menü-Schaltfläche geöffnet wird */}
         <IonFab
           vertical="bottom"
@@ -184,7 +220,6 @@ const MapPage: React.FC = () => {
             <IonIcon icon={menuOutline} />
           </IonFabButton>
         </IonFab>
-
         <MenuSheet
           isOpen={menuOpen}
           onClose={() => setMenuOpen(false)} />
@@ -193,8 +228,7 @@ const MapPage: React.FC = () => {
         <BenchDetailsModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          selectedBench={selectedBench}
-        />
+          selectedBench={selectedBench} />
       </IonContent>
     </IonPage>
   );

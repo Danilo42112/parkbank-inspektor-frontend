@@ -14,7 +14,6 @@ import { useTranslation } from "react-i18next";
 
 const FavoritesPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-
   const toggleLanguage = () => {
     i18n.changeLanguage(
       i18n.language.startsWith("de") ? "en" : "de"
@@ -55,9 +54,7 @@ const FavoritesPage: React.FC = () => {
           <IonCard key={bench.id}>
             <IonCardContent>
               <h2>{bench.name}</h2>
-              <p>
-                ⭐ {bench.rating}/5
-              </p>
+              <p>⭐ {bench.rating}/5</p>
             </IonCardContent>
           </IonCard>
         ))}

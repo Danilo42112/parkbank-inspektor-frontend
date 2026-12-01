@@ -12,13 +12,11 @@ import {
 
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-
 import "./LoginPage.css";
 
 const LoginPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-
   const toggleLanguage = () => {
     i18n.changeLanguage(
       i18n.language.startsWith("de") ? "en" : "de"
@@ -38,7 +36,6 @@ const LoginPage: React.FC = () => {
       <IonHeader>
         <IonToolbar>
           <IonTitle>{t("login.title")}</IonTitle>
-
           <IonButtons slot="end">
             <IonButton onClick={toggleLanguage}>
               {i18n.language.startsWith("de")
@@ -53,24 +50,15 @@ const LoginPage: React.FC = () => {
         <div className="login-container">
           <IonCard className="login-card">
             <IonCardContent>
-              <div className="logo-container">
-                🪑
-              </div>
-
-              <h1 className="app-title">
-                Parkbank-Inspektor
-              </h1>
-
-              <p className="subtitle">
-                {t("login.subtitle")}
-              </p>
+              <div className="logo-container">🪑</div>
+              <h1 className="app-title"> Parkbank-Inspektor </h1>
+              <p className="subtitle">{t("login.subtitle")}</p>
 
               <IonButton
                 expand="block"
                 size="large"
                 className="google-button"
-                onClick={googleLogin}
-              >
+                onClick={googleLogin}>
                 {t("login.googleButton")}
               </IonButton>
 
@@ -78,8 +66,7 @@ const LoginPage: React.FC = () => {
                 expand="block"
                 fill="outline"
                 className="guest-button"
-                onClick={continueAsGuest}
-              >
+                onClick={continueAsGuest}>
                 {t("login.guest")}
               </IonButton>
             </IonCardContent>
