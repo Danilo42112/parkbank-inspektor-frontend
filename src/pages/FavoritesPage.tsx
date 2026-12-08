@@ -1,63 +1,95 @@
 import {
+  IonButton,
+  IonButtons,
   IonCard,
   IonCardContent,
   IonContent,
   IonHeader,
   IonPage,
+  IonSpinner,
   IonTitle,
   IonToolbar,
-  IonButton,
-  IonButtons,
-} from "@ionic/react";
+} from '@ionic/react';
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { useTranslation } from "react-i18next";
+import { getErrorMessage } from '../services/api';
+import { listFavorites, setFavorite, type FavoriteListResponse } from '../services/parkbankService';
+import { useAuth } from '../useAuth';
 
 const FavoritesPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const toggleLanguage = () => {
-    i18n.changeLanguage(
-      i18n.language.startsWith("de") ? "en" : "de"
-    );
-  };
+  const { user } = useAuth();
+  const [favorites, setFavorites] = useState<FavoriteListResponse['favorites']>([]);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const favorites = [
-    {
-      id: 1,
-      name: "Marienberg Aussichtspunkt",
-      rating: 4.9,
-    },
-    {
-      id: 2,
-      name: "Stadtkanal",
-      rating: 4.7,
-    },
-  ];
+  const loadFavorites = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    try {
+      const result = await listFavorites();
+      setFavorites(result.favorites);
+      setError('');
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, t));
+    } finally {
+      setLoading(false);
+    }
+  }, [t, user]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => void loadFavorites(), 0);
+    return () => window.clearTimeout(timer);
+  }, [loadFavorites]);
+
+  const removeFavorite = async (benchId: string) => {
+    try {
+      await setFavorite(benchId, false);
+      setFavorites((current) => current.filter((favorite) => favorite.benchId !== benchId));
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, t));
+    }
+  };
 
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>{t("favorites.title")}</IonTitle>
-
+          <IonTitle>{t('favorites.title')}</IonTitle>
           <IonButtons slot="end">
-            <IonButton onClick={toggleLanguage}>
-              {i18n.language.startsWith("de")
-                ? "DE"
-                : "EN"}
+            <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
+              {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>
           </IonButtons>
         </IonToolbar>
       </IonHeader>
-
       <IonContent className="ion-padding">
-        {favorites.map((bench) => (
-          <IonCard key={bench.id}>
+        {!user && (
+          <p>
+            <a href="/login">{t('favorites.loginRequired')}</a>
+          </p>
+        )}
+        {loading && <IonSpinner name="crescent" />}
+        {user && !loading && favorites.length === 0 && !error && <p>{t('favorites.empty')}</p>}
+        {favorites.map(({ benchId, bench }) => (
+          <IonCard key={benchId}>
             <IonCardContent>
-              <h2>{bench.name}</h2>
-              <p>⭐ {bench.rating}/5</p>
+              <h2>{bench.name || t('map.defaultBenchName')}</h2>
+              <p>{bench.description}</p>
+              <p>
+                {bench.latitude.toFixed(5)}, {bench.longitude.toFixed(5)}
+              </p>
+              <IonButton fill="outline" routerLink="/map">
+                {t('favorites.showOnMap')}
+              </IonButton>
+              <IonButton color="danger" fill="clear" onClick={() => void removeFavorite(benchId)}>
+                {t('favorites.remove')}
+              </IonButton>
             </IonCardContent>
           </IonCard>
         ))}
+        {error && <p role="alert">{error}</p>}
       </IonContent>
     </IonPage>
   );

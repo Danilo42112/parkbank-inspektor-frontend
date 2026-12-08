@@ -1,87 +1,57 @@
-import {
-    IonContent,
-    IonItem,
-    IonLabel,
-    IonModal,
-    IonList,
-    IonIcon,
-    IonButton,
-    IonFab,
-    IonFabList,
-    IonFabButton,
-} from "@ionic/react";
+import { IonFabButton, IonFabList, IonIcon } from '@ionic/react';
+import { addOutline, heartOutline, personOutline, searchOutline, shuffleOutline, trophyOutline } from 'ionicons/icons';
+import { useTranslation } from 'react-i18next';
 
-import {
-    personOutline,
-    trophyOutline,
-    heartOutline,
-    diceOutline,
-    addCircleOutline,
-    menuOutline,
-} from "ionicons/icons";
-
-import { useTranslation } from "react-i18next";
-import "./MenuSheet.css";
+import './MenuSheet.css';
 
 interface MenuSheetProps {
-    isOpen: boolean;
-    onClose: () => void;
+  onRandomizer: () => void;
+  onSearch: () => void;
 }
 
-const MenuSheet: React.FC<MenuSheetProps> = ({
-    isOpen,
-    onClose,
-}) => {
-    const { t } = useTranslation();
-    // Simulierte Authentifizierung (für die Demo)
-    const isLoggedIn = false;
-    return (
-        <IonFab
-            vertical="bottom"
-            horizontal="start"
-            slot="fixed"
-        >
-            <IonFabButton>
-                <IonIcon icon={menuOutline} />
-            </IonFabButton>
+const MenuSheet: React.FC<MenuSheetProps> = ({ onRandomizer, onSearch }) => {
+  const { t } = useTranslation();
 
-            <IonFabList side="top" >
-
-                <IonFabButton routerLink="/profile">
-                   <IonItem 
-                        button
-                        routerLink={
-                            isLoggedIn
-                                ? "/profile"
-                                : "/login"
-                        }
-                        onClick={onClose}
-                        >
-                            
-
-                    </IonItem>
-                    <IonIcon icon={personOutline} />
-                </IonFabButton>
-
-                <IonFabButton routerLink="/leaderboard">
-                    <IonIcon icon={trophyOutline} />
-                </IonFabButton>
-
-                <IonFabButton routerLink="/favorites">
-                    <IonIcon icon={heartOutline} />
-                </IonFabButton>
-
-                <IonFabButton>
-                    <IonIcon icon={diceOutline} />
-                </IonFabButton>
-
-                <IonFabButton routerLink="/add">
-                    <IonIcon icon={addCircleOutline} />
-                </IonFabButton>
-
-            </IonFabList>
-        </IonFab>
-    );
+  return (
+    <IonFabList side="top" className="menu-fab-list">
+      <IonFabButton onClick={onSearch} aria-label={t('map.searchPlaceholder')}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={searchOutline} />
+        </span>
+        <span className="menu-fab-label">{t('map.searchPlaceholder')}</span>
+      </IonFabButton>
+      <IonFabButton routerLink="/profile" aria-label={t('profile.title')}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={personOutline} />
+        </span>
+        <span className="menu-fab-label">{t('profile.title')}</span>
+      </IonFabButton>
+      <IonFabButton routerLink="/favorites" aria-label={t('favorites.title')}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={heartOutline} />
+        </span>
+        <span className="menu-fab-label">{t('favorites.title')}</span>
+      </IonFabButton>
+      <IonFabButton onClick={onRandomizer} aria-label={t('common.randomBench')}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={shuffleOutline} />
+        </span>
+        <span className="menu-fab-label">{t('common.randomBench')}</span>
+      </IonFabButton>
+      <IonFabButton className="menu-fab-add" routerLink="/add" aria-label={t('add.title')}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={addOutline} />
+        </span>
+        <span className="menu-fab-label">{t('add.title')}</span>
+      </IonFabButton>
+      <IonFabButton routerLink="/leaderboard" aria-label={t('leaderboard.title')}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={trophyOutline} />
+        </span>
+        <span className="menu-fab-label">{t('leaderboard.title')}</span>
+      </IonFabButton>
+    </IonFabList>
+  );
 };
 
 export default MenuSheet;

@@ -12,6 +12,17 @@
     "title": "Anmeldung",
     "subtitle": "Entdecke und bewerte Parkbänke in deiner Umgebung.",
     "googleButton": "Mit Google anmelden",
+    "googleUnavailable": "Google-Anmeldung ist noch nicht konfiguriert.",
+    "googleError": "Die Google-Anmeldung ist fehlgeschlagen.",
+    "googleLoadError": "Der Google-Anmeldedienst konnte nicht geladen werden.",
+    "orEmail": "oder mit E-Mail anmelden",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "register": "Konto erstellen",
+    "switchToLogin": "Bereits registriert? Anmelden",
+    "switchToRegister": "Noch kein Konto? Registrieren",
+    "busy": "Bitte warten …",
     "guest": "Als Gast fortfahren"
   },
   "bench": {
@@ -23,13 +34,43 @@
     "cleanliness": "Sauberkeit",
     "reviews": "Bewertungen",
     "ranking": "Platzierung",
-    "comment": "Kommentar"
+    "comment": "Kommentar",
+    "photoAlt": "Foto von {{name}}",
+    "ratingLabel": "{{criterion}}: {{rating}} von 5 Sternen"
   },
   "map": {
-    "title": "Parkbank-Inspektor"
+    "title": "Parkbank-Inspektor",
+    "searchPlaceholder": "Parkbänke suchen",
+    "trashBinFilter": "Mülleimer",
+    "toiletFilter": "WC in der Nähe",
+    "loading": "Parkbänke werden geladen …",
+    "benchCount": "{{count}} Parkbänke",
+    "locate": "Standort ermitteln",
+    "yourLocation": "Dein Standort",
+    "geolocationUnsupported": "Geolocation wird von diesem Gerät nicht unterstützt.",
+    "geolocationFailed": "Der Standort konnte nicht ermittelt werden.",
+    "defaultBenchName": "Parkbank"
   },
   "leaderboard": {
-    "title": "Bestenliste"
+    "title": "Bestenliste",
+    "unavailable": "Für ein Ranking stellt das Backend derzeit keinen Endpunkt bereit.",
+    "search": "Bänke suchen",
+    "filterAll": "Alle",
+    "filterReviewed": "Mit Bewertungen",
+    "filterMinRating": "Mindestbewertung",
+    "sortName": "Name",
+    "sortRating": "Bewertung",
+    "sortReviews": "Anzahl Bewertungen",
+    "tableName": "Bank",
+    "tableRating": "Gesamtwertung",
+    "tableReviews": "Bewertungen",
+    "tableCleanliness": "Sauberkeit",
+    "tableView": "Aussicht",
+    "tableCondition": "Zustand",
+    "chartRatings": "Durchschnittsbewertungen",
+    "chartReviewCounts": "Anzahl Bewertungen",
+    "loading": "Bestenliste wird geladen …",
+    "empty": "Keine passenden Parkbänke gefunden."
   },
   "add": {
     "title": "Bank hinzufügen",
@@ -40,7 +81,15 @@
     "trashCan": "Mülleimer vorhanden",
     "toilet": "WC in der Nähe",
     "photo": "Foto hinzufügen",
-    "save": "Bank speichern"
+    "save": "Bank speichern",
+    "latitude": "Breitengrad",
+    "longitude": "Längengrad",
+    "useCurrentLocation": "Aktuellen Standort verwenden",
+    "locationRequired": "Bitte gib die Koordinaten ein oder verwende deinen aktuellen Standort.",
+    "locationUnsupported": "Geolocation wird von diesem Gerät nicht unterstützt.",
+    "locationFailed": "Der Standort konnte nicht ermittelt werden.",
+    "loginRequired": "Zum Erstellen einer Parkbank musst du angemeldet sein.",
+    "saving": "Wird gespeichert …"
   },
   "profile": {
     "title": "Profil",
@@ -51,9 +100,61 @@
     "favorites": "Favoriten",
     "average": "Ø Bewertung",
     "logout": "Abmelden",
-    "addBench": "Bank hinzufügen"
+    "addBench": "Bank hinzufügen",
+    "loading": "Profil wird geladen …",
+    "notLoggedIn": "Du bist nicht angemeldet.",
+    "edit": "Profil bearbeiten",
+    "saveName": "Name speichern",
+    "updated": "Profil aktualisiert.",
+    "activityUnavailable": "Eigene Beiträge und Fotos werden angezeigt, sobald das Backend dafür einen Endpunkt anbietet."
   },
   "favorites": {
-    "title": "Favoriten"
+    "title": "Favoriten",
+    "loginRequired": "Melde dich an, um deine Favoriten anzusehen.",
+    "empty": "Du hast noch keine Favoriten gespeichert.",
+    "showOnMap": "Auf der Karte ansehen",
+    "remove": "Aus Favoriten entfernen"
+  },
+  "common": {
+    "loading": "Wird geladen …",
+    "requestFailed": "Die Anfrage ist fehlgeschlagen.",
+    "noReviews": "Noch keine Bewertungen.",
+    "photos": "Fotos",
+    "reviews": "Bewertungen",
+    "writeReview": "Bewertung schreiben",
+    "saveReview": "Bewertung speichern",
+    "uploadPhoto": "Foto hochladen",
+    "favoriteAdd": "Zu Favoriten hinzufügen",
+    "favoriteRemove": "Aus Favoriten entfernen",
+    "loginToFavorite": "Zum Favorisieren anmelden",
+    "loginToReview": "Melde dich an, um eine Bewertung zu schreiben.",
+    "cleanliness": "Sauberkeit",
+    "view": "Aussicht",
+    "condition": "Zustand",
+    "comment": "Kommentar",
+    "menu": "Menü öffnen",
+    "randomBench": "Zufällige Bank",
+    "randomNoBenches": "Keine Parkbank für die Zufallsauswahl verfügbar.",
+    "close": "Schließen"
+  },
+  "errors": {
+    "requestFailed": "Die Anfrage ist fehlgeschlagen.",
+    "validation_error": "Bitte überprüfe deine Eingaben.",
+    "invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch.",
+    "email_already_exists": "Für diese E-Mail-Adresse besteht bereits ein Konto.",
+    "unauthorized": "Bitte melde dich erneut an.",
+    "forbidden": "Du bist nicht berechtigt, diese Aktion auszuführen.",
+    "bench_not_found": "Die Parkbank wurde nicht gefunden.",
+    "review_already_exists": "Du hast diese Parkbank bereits bewertet.",
+    "invalid_photo": "Die Bilddatei ist ungültig oder beschädigt.",
+    "photo_required": "Bitte wähle ein Foto aus.",
+    "too_many_requests": "Zu viele Anfragen. Bitte versuche es später erneut.",
+    "invalid_google_token": "Das Google-Anmeldetoken ist ungültig oder abgelaufen.",
+    "google_oauth_configuration_error": "Die Google-Anmeldung ist momentan nicht verfügbar.",
+    "invalid_bench_coordinates": "Das Backend hat ungültige Koordinaten für diese Parkbank zurückgegeben.",
+    "invalid_or_expired_reset_token": "Der Passwort-Reset-Link ist ungültig oder abgelaufen.",
+    "review_not_found": "Die Bewertung wurde nicht gefunden.",
+    "photo_not_found": "Das Foto wurde nicht gefunden.",
+    "invalid_response": "Das Backend hat eine ungültige Antwort zurückgegeben."
   }
 }

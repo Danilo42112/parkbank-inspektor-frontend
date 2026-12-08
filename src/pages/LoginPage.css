@@ -7,22 +7,20 @@
 
   padding: 20px;
 
-  background: linear-gradient(
-    135deg,
-    #0d1628,
-    #1f2940
-  );
+  background: radial-gradient(circle at top, var(--app-color-secondary), var(--app-color-neutral-light) 68%);
+  color: var(--app-color-neutral-dark);
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
 
+  --background: var(--app-color-neutral-light);
+  --color: var(--app-color-neutral-dark);
+
   border-radius: 24px;
-
-  backdrop-filter: blur(10px);
-
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid #dce4da;
+  box-shadow: 0 15px 40px rgb(31 41 55 / 14%);
 }
 
 .logo-container {

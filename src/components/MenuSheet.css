@@ -1,89 +1,69 @@
-.menu-sheet {
-    --height: auto;
-
-    align-items: flex-end;
-    justify-content: flex-start;
+.map-menu-fab {
+  z-index: 1001;
 }
 
-.menu-sheet::part(content) {
-    position: absolute;
+.menu-fab-list ion-fab-button {
+  --background: transparent;
+  --color: var(--app-color-neutral-dark);
+  --border-radius: 11px;
+  --padding-start: 0;
+  --padding-end: 0;
 
-    bottom: 80px;
-    left: 4vw;
-
-    width: 90vw;
-    max-width: 360px;
-    height: auto;
-
-    backdrop-filter: blur(10px);
-
-    border-radius: 20px;
-
-    overflow: hidden;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-.add-bench-button {
-    width: 90%;
-    margin: 10px auto;
-    min-height: 35px;
-
-    --background: linear-gradient(135deg,
-            #3881ffb3,
-            #5c8dff);
-
-    --border-radius: 12px;
-
-    font-size: 1.2rem;
-    font-weight: 700;
-
-    text-transform: none;
-}
-.fab-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.fab-label {
-  background: rgba(20, 20, 20, 0.9);
-  color: white;
-
-  padding: 8px 12px;
-
-  border-radius: 12px;
-
-  white-space: nowrap;
-
-  font-size: 0.9rem;
-}
-.extended-fab {
-  width: auto !important;
-
-  min-width: 180px;
-
-  border-radius: 16px !important;
-
-  display: flex !important;
-  justify-content: flex-start !important;
-  align-items: center !important;
-
-  gap: 12px;
-
-  padding: 0 16px;
-
-  --background: rgba(30, 30, 30, 0.95);
-
-  overflow: visible !important;
-}
-
-.extended-fab-label {
-  color: white;
-
-  font-size: 0.95rem;
-
+  width: clamp(146px, 42vw, 172px);
+  height: 36px;
+  margin: 2px 0;
+  font-size: 0.8rem;
   font-weight: 600;
+}
 
+.menu-fab-list ion-fab-button::part(native) {
+  display: flex;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+.menu-fab-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 11px;
+  background: var(--app-color-primary);
+  color: var(--app-color-neutral-light);
+  box-shadow: 0 2px 7px rgb(31 41 55 / 18%);
+}
+
+.menu-fab-icon ion-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.menu-fab-label {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  align-items: center;
+  padding: 0 9px;
+  overflow: hidden;
+  border: 1px solid #dce4da;
+  border-radius: 11px;
+  background: var(--app-color-neutral-light);
+  color: var(--app-color-neutral-dark);
+  box-shadow: 0 2px 7px rgb(31 41 55 / 18%);
+  text-align: left;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.menu-fab-list ion-fab-button.menu-fab-add .menu-fab-label {
+  border-color: var(--app-color-accent);
+  background: var(--app-color-accent);
+  color: var(--app-color-neutral-light);
 }

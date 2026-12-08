@@ -5,90 +5,110 @@ import {
   IonCardContent,
   IonContent,
   IonHeader,
+  IonInput,
   IonPage,
+  IonSpinner,
   IonTitle,
   IonToolbar,
-} from "@ionic/react";
-import { useTranslation } from "react-i18next";
-import "./ProfilePage.css";
+} from '@ionic/react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+
+import { getErrorMessage } from '../services/api';
+import { useAuth } from '../useAuth';
+import './ProfilePage.css';
 
 const ProfilePage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const toggleLanguage = () => {
-    i18n.changeLanguage(
-      i18n.language.startsWith("de")
-        ? "en"
-        : "de"
-    );
+  const { user, loading, logout, updateName } = useAuth();
+  const navigate = useNavigate();
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+
+  const saveName = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError('');
+    setMessage('');
+    try {
+      await updateName(name.trim());
+      setName('');
+      setMessage(t('profile.updated'));
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, t));
+    }
+  };
+
+  const signOut = async () => {
+    try {
+      await logout();
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, t));
+    } finally {
+      navigate('/map', { replace: true });
+    }
   };
 
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>{t("profile.title")}</IonTitle>
-
+          <IonTitle>{t('profile.title')}</IonTitle>
           <IonButtons slot="end">
-            <IonButton onClick={toggleLanguage}>
-              {i18n.language.startsWith("de")
-                ? "DE"
-                : "EN"}
+            <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
+              {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>
           </IonButtons>
         </IonToolbar>
       </IonHeader>
-
       <IonContent className="ion-padding">
-        {/* Profilbereich */}
-        <div className="profile-header">
-          <div>
-            <h2>Danilo</h2>
-            <p>{t("profile.role")}</p>
-          </div>
-        </div>
-
-        {/* Statistik */}
-        <h2 className="section-title">{t("profile.statistics")}</h2>
-
-        <div className="stats-grid">
+        {loading && <IonSpinner name="crescent" aria-label={t('profile.loading')} />}
+        {!loading && !user && (
           <IonCard>
             <IonCardContent>
-              <h1>12</h1>
-              <p>{t("profile.comments")}</p>
+              <p>{t('profile.notLoggedIn')}</p>
+              <IonButton routerLink="/login">{t('login.title')}</IonButton>
             </IonCardContent>
           </IonCard>
-
-          <IonCard>
-            <IonCardContent>
-              <h1>34</h1>
-              <p>{t("profile.ratings")}</p>
-            </IonCardContent>
-          </IonCard>
-
-          <IonCard>
-            <IonCardContent>
-              <h1>8</h1>
-              <p>{t("profile.favorites")}</p>
-            </IonCardContent>
-          </IonCard>
-
-          <IonCard>
-            <IonCardContent>
-              <h1>4.7⭐</h1>
-              <p>{t("profile.average")}</p>
-            </IonCardContent>
-          </IonCard>
-        </div>
-
-        {/* Aktionen */}
-        <div className="action-buttons">
-          <IonButton color="danger" size="large">
-            {t("profile.logout")}
-          </IonButton>
-          <IonButton color="primary" size="large" routerLink="/add">
-            {t("profile.addBench")}
-          </IonButton>
-        </div>
+        )}
+        {user && (
+          <>
+            <div className="profile-header">
+              <div>
+                <h2>{user.name}</h2>
+                <p>{user.email}</p>
+                <p>{user.role}</p>
+              </div>
+            </div>
+            <IonCard>
+              <IonCardContent>
+                <h2>{t('profile.edit')}</h2>
+                <form onSubmit={saveName}>
+                  <IonInput
+                    label={t('login.name')}
+                    labelPlacement="stacked"
+                    required
+                    minlength={3}
+                    maxlength={80}
+                    value={name}
+                    placeholder={user.name}
+                    onIonInput={(event) => setName(event.detail.value ?? '')}
+                  />
+                  <IonButton type="submit" disabled={!name.trim()}>
+                    {t('profile.saveName')}
+                  </IonButton>
+                </form>
+              </IonCardContent>
+            </IonCard>
+            <IonButton color="danger" size="large" onClick={() => void signOut()}>
+              {t('profile.logout')}
+            </IonButton>
+            <p>{t('profile.activityUnavailable')}</p>
+          </>
+        )}
+        {message && <p role="status">{message}</p>}
+        {error && <p role="alert">{error}</p>}
       </IonContent>
     </IonPage>
   );

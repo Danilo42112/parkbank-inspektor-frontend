@@ -12,6 +12,17 @@
     "title": "Sign In",
     "subtitle": "Discover and rate park benches near you.",
     "googleButton": "Sign in with Google",
+    "googleUnavailable": "Google sign-in has not been configured yet.",
+    "googleError": "Google sign-in failed.",
+    "googleLoadError": "The Google sign-in service could not be loaded.",
+    "orEmail": "or sign in with email",
+    "name": "Name",
+    "email": "Email address",
+    "password": "Password",
+    "register": "Create account",
+    "switchToLogin": "Already registered? Sign in",
+    "switchToRegister": "No account yet? Register",
+    "busy": "Please wait …",
     "guest": "Continue as Guest"
   },
   "bench": {
@@ -23,13 +34,43 @@
     "cleanliness": "Cleanliness",
     "reviews": "Reviews",
     "ranking": "Ranking",
-    "comment": "Comment"
+    "comment": "Comment",
+    "photoAlt": "Photo of {{name}}",
+    "ratingLabel": "{{criterion}}: {{rating}} out of 5 stars"
   },
   "map": {
-    "title": "Park Bench Inspector"
+    "title": "Park Bench Inspector",
+    "searchPlaceholder": "Search benches",
+    "trashBinFilter": "Trash bin",
+    "toiletFilter": "Toilet nearby",
+    "loading": "Loading benches …",
+    "benchCount": "{{count}} benches",
+    "locate": "Find my location",
+    "yourLocation": "Your location",
+    "geolocationUnsupported": "Geolocation is not supported on this device.",
+    "geolocationFailed": "Your location could not be determined.",
+    "defaultBenchName": "Park bench"
   },
   "leaderboard": {
-    "title": "Leaderboard"
+    "title": "Leaderboard",
+    "unavailable": "The backend does not currently provide a leaderboard endpoint.",
+    "search": "Search benches",
+    "filterAll": "All",
+    "filterReviewed": "With reviews",
+    "filterMinRating": "Minimum rating",
+    "sortName": "Name",
+    "sortRating": "Rating",
+    "sortReviews": "Review count",
+    "tableName": "Bench",
+    "tableRating": "Overall rating",
+    "tableReviews": "Reviews",
+    "tableCleanliness": "Cleanliness",
+    "tableView": "View",
+    "tableCondition": "Condition",
+    "chartRatings": "Average ratings",
+    "chartReviewCounts": "Review counts",
+    "loading": "Loading leaderboard …",
+    "empty": "No matching benches found."
   },
   "add": {
     "title": "Add Bench",
@@ -40,7 +81,15 @@
     "trashCan": "Trash can available",
     "toilet": "Toilet nearby",
     "photo": "Add Photo",
-    "save": "Save Bench"
+    "save": "Save Bench",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "useCurrentLocation": "Use current location",
+    "locationRequired": "Enter coordinates or use your current location.",
+    "locationUnsupported": "Geolocation is not supported on this device.",
+    "locationFailed": "Your location could not be determined.",
+    "loginRequired": "Sign in to add a bench.",
+    "saving": "Saving …"
   },
   "profile": {
     "title": "Profile",
@@ -51,9 +100,61 @@
     "favorites": "Favorites",
     "average": "Average Rating",
     "logout": "Logout",
-    "addBench": "Add Bench"
+    "addBench": "Add Bench",
+    "loading": "Loading profile …",
+    "notLoggedIn": "You are not signed in.",
+    "edit": "Edit profile",
+    "saveName": "Save name",
+    "updated": "Profile updated.",
+    "activityUnavailable": "Your contributions and photos will appear when the backend provides an endpoint for them."
   },
   "favorites": {
-    "title": "Favorites"
+    "title": "Favorites",
+    "loginRequired": "Sign in to see your favorites.",
+    "empty": "You have not saved any favorites yet.",
+    "showOnMap": "Show on map",
+    "remove": "Remove from favorites"
+  },
+  "common": {
+    "loading": "Loading …",
+    "requestFailed": "The request failed.",
+    "noReviews": "No reviews yet.",
+    "photos": "Photos",
+    "reviews": "Reviews",
+    "writeReview": "Write a review",
+    "saveReview": "Save review",
+    "uploadPhoto": "Upload photo",
+    "favoriteAdd": "Add to favorites",
+    "favoriteRemove": "Remove from favorites",
+    "loginToFavorite": "Sign in to save favorites",
+    "loginToReview": "Sign in to write a review.",
+    "cleanliness": "Cleanliness",
+    "view": "View",
+    "condition": "Condition",
+    "comment": "Comment",
+    "menu": "Open menu",
+    "randomBench": "Random bench",
+    "randomNoBenches": "No benches are available for random selection.",
+    "close": "Close"
+  },
+  "errors": {
+    "requestFailed": "The request failed.",
+    "validation_error": "Please check your input.",
+    "invalid_credentials": "The email address or password is incorrect.",
+    "email_already_exists": "An account with this email address already exists.",
+    "unauthorized": "Please sign in again.",
+    "forbidden": "You are not allowed to perform this action.",
+    "bench_not_found": "The bench could not be found.",
+    "review_already_exists": "You have already reviewed this bench.",
+    "invalid_photo": "The image file is invalid or damaged.",
+    "photo_required": "Please choose a photo.",
+    "too_many_requests": "Too many requests. Please try again later.",
+    "invalid_google_token": "The Google sign-in token is invalid or expired.",
+    "google_oauth_configuration_error": "Google sign-in is currently unavailable.",
+    "invalid_bench_coordinates": "The backend returned invalid coordinates for this bench.",
+    "invalid_or_expired_reset_token": "The password reset link is invalid or expired.",
+    "review_not_found": "The review could not be found.",
+    "photo_not_found": "The photo could not be found.",
+    "invalid_response": "The backend returned an invalid response."
   }
 }

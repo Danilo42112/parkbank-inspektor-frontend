@@ -25,25 +25,69 @@
 }
 
 .map-toolbar {
-  --background: rgba(20, 20, 20, 0.85);
+  --background: var(--app-color-primary);
 
   --border-style: none;
 
   border-radius: 16px;
 
-  backdrop-filter: blur(5px);
-  color: white;
+  box-shadow: 0 4px 16px rgb(31 41 55 / 18%);
+  color: var(--app-color-neutral-light);
 }
 
 .map-toolbar ion-title {
   text-align: center;
   font-size: clamp(0.7rem, 6vw, 1.3rem);
   font-weight: 700;
-  color: white;
+  color: var(--app-color-neutral-light);
 }
 
 .map-toolbar ion-button {
   text-align: center;
   font-size: clamp(0.5rem, 6vw, 1rem);
-  color: white;
+  color: var(--app-color-neutral-light);
+}
+
+.map-search-panel {
+  position: absolute;
+  z-index: 1000;
+  top: 76px;
+  left: 5%;
+  width: 90%;
+  max-width: 420px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--app-color-neutral-light);
+  color: var(--app-color-neutral-dark);
+  box-shadow: 0 2px 12px rgb(31 41 55 / 18%);
+}
+
+.map-search-heading {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--app-color-neutral-dark);
+}
+
+.map-search-heading ion-button {
+  --color: var(--app-color-neutral-dark);
+  margin: 0;
+}
+
+.map-search-panel ion-input {
+  --color: var(--app-color-neutral-dark);
+  --placeholder-color: #5b6470;
+}
+
+.map-search-panel ion-item {
+  --background: transparent;
+  --min-height: 36px;
+  --color: var(--app-color-neutral-dark);
+  font-size: 0.9rem;
+}
+
+.bench-marker-icon {
+  filter: brightness(0) saturate(100%) invert(40%) sepia(43%) saturate(1328%) hue-rotate(345deg) brightness(94%)
+    contrast(88%);
 }
