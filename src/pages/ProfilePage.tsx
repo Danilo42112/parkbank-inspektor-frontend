@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import PageBackButton from '../components/PageBackButton';
 import { getErrorMessage } from '../services/api';
 import { useAuth } from '../useAuth';
 import './ProfilePage.css';
@@ -56,6 +57,7 @@ const ProfilePage: React.FC = () => {
         <IonToolbar>
           <IonTitle>{t('profile.title')}</IonTitle>
           <IonButtons slot="end">
+            <PageBackButton />
             <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
               {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>
@@ -101,6 +103,9 @@ const ProfilePage: React.FC = () => {
                 </form>
               </IonCardContent>
             </IonCard>
+            <IonButton fill="outline" routerLink="/add">
+              {t('profile.addBench')}
+            </IonButton>
             <IonButton color="danger" size="large" onClick={() => void signOut()}>
               {t('profile.logout')}
             </IonButton>

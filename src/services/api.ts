@@ -1,6 +1,6 @@
 export interface Bench {
   id: string;
-  source: string;
+  source: 'USER' | 'OPENSTREETMAP';
   name: string | null;
   description: string | null;
   latitude: number;
@@ -9,6 +9,7 @@ export interface Bench {
   hasNearbyToilet: boolean;
   createdAt: string;
   updatedAt: string;
+  distanceMeters?: number;
 }
 
 export interface User {

@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import GoogleLoginButton from '../components/GoogleLoginButton';
+import PageBackButton from '../components/PageBackButton';
 import { getErrorMessage } from '../services/api';
 import { useAuth } from '../useAuth';
 import './LoginPage.css';
@@ -68,6 +69,7 @@ const LoginPage: React.FC = () => {
         <IonToolbar>
           <IonTitle>{t('login.title')}</IonTitle>
           <IonButtons slot="end">
+            <PageBackButton />
             <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
               {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>

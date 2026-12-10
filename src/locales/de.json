@@ -106,7 +106,7 @@
     "edit": "Profil bearbeiten",
     "saveName": "Name speichern",
     "updated": "Profil aktualisiert.",
-    "activityUnavailable": "Eigene Beiträge und Fotos werden angezeigt, sobald das Backend dafür einen Endpunkt anbietet."
+    "activityUnavailable": "Eigene Bänke, Beiträge und Fotos können erst angezeigt werden, wenn das Backend einen Endpunkt für eigene Beiträge bereitstellt."
   },
   "favorites": {
     "title": "Favoriten",
@@ -132,10 +132,12 @@
     "view": "Aussicht",
     "condition": "Zustand",
     "comment": "Kommentar",
+    "openPhoto": "Foto vergrößern",
     "menu": "Menü öffnen",
     "randomBench": "Zufällige Bank",
     "randomNoBenches": "Keine Parkbank für die Zufallsauswahl verfügbar.",
-    "close": "Schließen"
+    "close": "Schließen",
+    "back": "Zurück"
   },
   "errors": {
     "requestFailed": "Die Anfrage ist fehlgeschlagen.",

@@ -106,7 +106,7 @@
     "edit": "Edit profile",
     "saveName": "Save name",
     "updated": "Profile updated.",
-    "activityUnavailable": "Your contributions and photos will appear when the backend provides an endpoint for them."
+    "activityUnavailable": "Your benches, contributions, and photos can be shown once the backend provides an endpoint for your own contributions."
   },
   "favorites": {
     "title": "Favorites",
@@ -132,10 +132,12 @@
     "view": "View",
     "condition": "Condition",
     "comment": "Comment",
+    "openPhoto": "Enlarge photo",
     "menu": "Open menu",
     "randomBench": "Random bench",
     "randomNoBenches": "No benches are available for random selection.",
-    "close": "Close"
+    "close": "Close",
+    "back": "Back"
   },
   "errors": {
     "requestFailed": "The request failed.",

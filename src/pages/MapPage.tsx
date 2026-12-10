@@ -19,13 +19,15 @@ import { closeOutline, locateOutline, menuOutline } from 'ionicons/icons';
 import L from 'leaflet';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import { AttributionControl, MapContainer, Marker, Popup, TileLayer, useMap, ZoomControl } from 'react-leaflet';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import benchMarker from '../assets/icons/bench-marker.png';
 import BenchDetailsModal from '../components/BenchDetailsModal';
 import MenuSheet from '../components/MenuSheet';
+import PageBackButton from '../components/PageBackButton';
 import { getErrorMessage, type Bench } from '../services/api';
-import { listBenches } from '../services/parkbankService';
+import { getBench, listBenches } from '../services/parkbankService';
 import 'leaflet/dist/leaflet.css';
 import './MapPage.css';
 
@@ -46,8 +48,19 @@ function LocationMarker({ position }: { position: [number, number] | null }) {
   return null;
 }
 
+function FocusBench({ bench }: { bench: Bench | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (bench) map.setView([bench.latitude, bench.longitude], Math.max(map.getZoom(), 16));
+  }, [bench, map]);
+  return null;
+}
+
 const MapPage: React.FC = () => {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const focusBenchId = (location.state as { selectedBenchId?: string } | null)?.selectedBenchId;
   const [benches, setBenches] = useState<Bench[]>([]);
   const [selectedBench, setSelectedBench] = useState<Bench | null>(null);
   const [search, setSearch] = useState('');
@@ -57,6 +70,24 @@ const MapPage: React.FC = () => {
   const [userPosition, setUserPosition] = useState<[number, number] | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!focusBenchId) return;
+    let active = true;
+    getBench(focusBenchId)
+      .then(({ bench }) => {
+        if (!active) return;
+        setSelectedBench(bench);
+        setBenches((current) => (current.some((item) => item.id === bench.id) ? current : [...current, bench]));
+        navigate('/map', { replace: true, state: null });
+      })
+      .catch((requestError: Error) => {
+        if (active) setError(getErrorMessage(requestError, t));
+      });
+    return () => {
+      active = false;
+    };
+  }, [focusBenchId, navigate, t]);
 
   const benchIcon = useMemo(
     () =>
@@ -122,6 +153,7 @@ const MapPage: React.FC = () => {
         <IonToolbar className="map-toolbar">
           <IonTitle>{t('map.title')}</IonTitle>
           <IonButtons slot="end">
+            <PageBackButton />
             <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
               {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>
@@ -129,8 +161,17 @@ const MapPage: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent scrollY={false}>
-        <MapContainer center={[52.4125, 12.5316]} zoom={13} style={{ height: '100%', width: '100%' }}>
+        <MapContainer
+          center={[52.4125, 12.5316]}
+          zoom={13}
+          zoomControl={false}
+          attributionControl={false}
+          style={{ height: '100%', width: '100%' }}
+        >
           <ResizeMap />
+          <ZoomControl position="bottomright" />
+          <AttributionControl position="bottomleft" />
+          <FocusBench bench={selectedBench} />
           <TileLayer
             attribution="&copy; OpenStreetMap contributors"
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

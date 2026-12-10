@@ -16,6 +16,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import PageBackButton from '../components/PageBackButton';
 import { getErrorMessage } from '../services/api';
 import { createBench, uploadBenchPhoto } from '../services/parkbankService';
 import { useAuth } from '../useAuth';
@@ -88,6 +89,7 @@ const AddBenchPage: React.FC = () => {
         <IonToolbar>
           <IonTitle>{t('add.title')}</IonTitle>
           <IonButtons slot="end">
+            <PageBackButton />
             <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
               {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>

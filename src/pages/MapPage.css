@@ -48,6 +48,15 @@
   color: var(--app-color-neutral-light);
 }
 
+.leaflet-bottom.leaflet-right .leaflet-control-zoom {
+  margin-bottom: 74px;
+}
+
+.leaflet-container a.leaflet-control-zoom-in,
+.leaflet-container a.leaflet-control-zoom-out {
+  color: var(--app-color-neutral-dark);
+}
+
 .map-search-panel {
   position: absolute;
   z-index: 1000;

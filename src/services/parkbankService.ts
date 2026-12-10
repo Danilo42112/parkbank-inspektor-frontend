@@ -28,6 +28,7 @@ export interface BenchReviewsResponse {
     averageCondition: number | null;
     overallRating: number | null;
   };
+  pagination: { page: number; limit: number; total: number; totalPages: number };
 }
 
 export interface BenchPhotosResponse {
