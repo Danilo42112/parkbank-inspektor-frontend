@@ -112,3 +112,20 @@ export function createBench(bench: {
     body: JSON.stringify(bench),
   }).then((result) => ({ bench: normalizeBench(result.bench) }));
 }
+
+export async function deleteBench(benchId: string): Promise<unknown> {
+  try {
+    return await apiRequest(`/benches/${benchId}`, { method: 'DELETE' });
+  } catch (error) {
+    if (error instanceof ApiError) {
+      const codeByStatus: Record<number, string> = {
+        401: 'UNAUTHORIZED',
+        403: 'FORBIDDEN',
+        404: 'BENCH_NOT_FOUND',
+      };
+      const code = codeByStatus[error.status];
+      if (code) throw new ApiError(error.message, error.status, code);
+    }
+    throw error;
+  }
+}
