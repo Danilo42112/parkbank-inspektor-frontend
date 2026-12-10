@@ -1,5 +1,13 @@
 import { IonFabButton, IonFabList, IonIcon } from '@ionic/react';
-import { addOutline, heartOutline, personOutline, searchOutline, shuffleOutline, trophyOutline } from 'ionicons/icons';
+import {
+  addOutline,
+  globeOutline,
+  heartOutline,
+  personOutline,
+  searchOutline,
+  shuffleOutline,
+  trophyOutline,
+} from 'ionicons/icons';
 import { useTranslation } from 'react-i18next';
 
 import './MenuSheet.css';
@@ -7,9 +15,11 @@ import './MenuSheet.css';
 interface MenuSheetProps {
   onRandomizer: () => void;
   onSearch: () => void;
+  onToggleLanguage: () => void;
+  languageLabel: string;
 }
 
-const MenuSheet: React.FC<MenuSheetProps> = ({ onRandomizer, onSearch }) => {
+const MenuSheet: React.FC<MenuSheetProps> = ({ onRandomizer, onSearch, onToggleLanguage, languageLabel }) => {
   const { t } = useTranslation();
 
   return (
@@ -49,6 +59,12 @@ const MenuSheet: React.FC<MenuSheetProps> = ({ onRandomizer, onSearch }) => {
           <IonIcon icon={trophyOutline} />
         </span>
         <span className="menu-fab-label">{t('leaderboard.title')}</span>
+      </IonFabButton>
+      <IonFabButton onClick={onToggleLanguage} aria-label={t('common.changeLanguage', { language: languageLabel })}>
+        <span className="menu-fab-icon">
+          <IonIcon icon={globeOutline} />
+        </span>
+        <span className="menu-fab-label">{languageLabel}</span>
       </IonFabButton>
     </IonFabList>
   );

@@ -137,7 +137,12 @@
     "randomBench": "Zufällige Bank",
     "randomNoBenches": "Keine Parkbank für die Zufallsauswahl verfügbar.",
     "close": "Schließen",
-    "back": "Zurück"
+    "back": "Zurück",
+    "changeLanguage": "Sprache zu {{language}} wechseln",
+    "previousPhoto": "Vorheriges Foto",
+    "nextPhoto": "Nächstes Foto",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern"
   },
   "errors": {
     "requestFailed": "Die Anfrage ist fehlgeschlagen.",

@@ -42,16 +42,11 @@
 }
 
 .bench-image {
-  width: 30%;
-  max-width: 140px;
-
   aspect-ratio: 4 / 3;
 
   object-fit: cover;
 
   border-radius: 12px;
-
-  flex-shrink: 0;
 }
 
 .bench-image-button,
@@ -93,25 +88,178 @@
 }
 
 .photo-viewer-modal {
-  --width: min(96vw, 1100px);
-  --height: min(92vh, 900px);
-  --border-radius: 18px;
+  --width: 100%;
+  --height: 100%;
+  --border-radius: 0;
+  --backdrop-opacity: 1;
 }
 
 ion-modal.photo-viewer-modal::part(content) {
-  border-radius: 18px;
-  background: var(--app-color-neutral-dark);
+  border-radius: 0;
+  background: #171717;
 }
 
 .photo-viewer-content {
-  --background: var(--app-color-neutral-dark);
+  --background: #171717;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.photo-viewer-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #171717;
+  touch-action: none;
+}
+
+.photo-viewer-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(32px) brightness(0.45);
+  transform: scale(1.12);
+  pointer-events: none;
 }
 
 .photo-viewer-image {
+  z-index: 1;
   display: block;
   width: 100%;
-  height: 100%;
+  height: min(80dvh, 900px);
+  min-height: min(40dvh, 450px);
   object-fit: contain;
+  transform-origin: center;
+  transition: transform 160ms ease-out;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.photo-viewer-image[data-direction='next'] {
+  animation: photo-viewer-enter-next 190ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.photo-viewer-image[data-direction='previous'] {
+  animation: photo-viewer-enter-previous 190ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes photo-viewer-enter-next {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes photo-viewer-enter-previous {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.photo-viewer-close,
+.photo-viewer-zoom-controls ion-button {
+  --color: white;
+  --background: rgb(31 29 28 / 82%);
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+  --box-shadow: 0 2px 12px rgb(0 0 0 / 28%);
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+}
+
+.photo-viewer-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  border: 1px solid rgb(255 255 255 / 28%);
+}
+
+.photo-viewer-close ion-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.photo-viewer-navigation {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: clamp(96px, 22vw, 180px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.photo-viewer-previous {
+  left: 0;
+}
+
+.photo-viewer-next {
+  right: 0;
+}
+
+.photo-viewer-navigation:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 75%);
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-viewer-image[data-direction] {
+    animation-duration: 1ms;
+  }
+}
+
+.photo-viewer-zoom-controls {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.photo-viewer-details {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 3;
+  max-width: min(62vw, 460px);
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 14px;
+  background: rgb(31 29 28 / 78%);
+  color: white;
+  backdrop-filter: blur(12px);
+}
+
+.photo-viewer-details p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 .bench-review {
@@ -176,10 +324,6 @@ ion-modal::part(content) {
 @media (max-width: 450px) {
   .bench-image-button {
     flex-basis: 25%;
-  }
-
-  .bench-image-button .bench-image {
-    width: 100%;
   }
 
   .bench-name {

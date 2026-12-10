@@ -62,10 +62,10 @@ const FavoritesPage: React.FC = () => {
         <IonToolbar>
           <IonTitle>{t('favorites.title')}</IonTitle>
           <IonButtons slot="end">
-            <PageBackButton />
             <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
               {i18n.language.startsWith('de') ? 'DE' : 'EN'}
             </IonButton>
+            <PageBackButton />
           </IonButtons>
         </IonToolbar>
       </IonHeader>

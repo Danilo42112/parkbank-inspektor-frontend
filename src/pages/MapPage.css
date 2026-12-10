@@ -42,11 +42,6 @@
   color: var(--app-color-neutral-light);
 }
 
-.map-toolbar ion-button {
-  text-align: center;
-  font-size: clamp(0.5rem, 6vw, 1rem);
-  color: var(--app-color-neutral-light);
-}
 
 .leaflet-bottom.leaflet-right .leaflet-control-zoom {
   margin-bottom: 74px;

@@ -37,6 +37,7 @@ export interface Photo {
   imageUrl: string;
   uploadedAt: string;
   uploadedBy: { id: string; name: string };
+  comment?: string | null;
 }
 
 const API_URL = import.meta.env.VITE_API_URL || '/api';

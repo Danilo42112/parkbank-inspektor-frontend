@@ -1,6 +1,5 @@
 import {
   IonButton,
-  IonButtons,
   IonCheckbox,
   IonContent,
   IonFab,
@@ -25,7 +24,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import benchMarker from '../assets/icons/bench-marker.png';
 import BenchDetailsModal from '../components/BenchDetailsModal';
 import MenuSheet from '../components/MenuSheet';
-import PageBackButton from '../components/PageBackButton';
 import { getErrorMessage, type Bench } from '../services/api';
 import { getBench, listBenches } from '../services/parkbankService';
 import 'leaflet/dist/leaflet.css';
@@ -152,12 +150,6 @@ const MapPage: React.FC = () => {
       <IonHeader className="map-header">
         <IonToolbar className="map-toolbar">
           <IonTitle>{t('map.title')}</IonTitle>
-          <IonButtons slot="end">
-            <PageBackButton />
-            <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
-              {i18n.language.startsWith('de') ? 'DE' : 'EN'}
-            </IonButton>
-          </IonButtons>
         </IonToolbar>
       </IonHeader>
       <IonContent scrollY={false}>
@@ -239,7 +231,12 @@ const MapPage: React.FC = () => {
           <IonFabButton aria-label={t('common.menu')}>
             <IonIcon icon={menuOutline} />
           </IonFabButton>
-          <MenuSheet onRandomizer={chooseRandomBench} onSearch={() => setSearchOpen((open) => !open)} />
+          <MenuSheet
+            onRandomizer={chooseRandomBench}
+            onSearch={() => setSearchOpen((open) => !open)}
+            onToggleLanguage={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}
+            languageLabel={i18n.language.startsWith('de') ? 'EN' : 'DE'}
+          />
         </IonFab>
         <BenchDetailsModal
           isOpen={selectedBench !== null}

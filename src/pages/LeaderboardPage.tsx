@@ -17,8 +17,8 @@ const LeaderboardPage: React.FC = () => {
           <IonTitle>{t('leaderboard.title')}</IonTitle>
 
           <IonButtons slot="end">
-            <PageBackButton />
             <IonButton onClick={toggleLanguage}>{i18n.language.toUpperCase()}</IonButton>
+            <PageBackButton />
           </IonButtons>
         </IonToolbar>
       </IonHeader>
