@@ -1,27 +1,15 @@
-import {
-  IonButton,
-  IonButtons,
-  IonCard,
-  IonCardContent,
-  IonContent,
-  IonHeader,
-  IonInput,
-  IonPage,
-  IonSpinner,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/react';
+import { IonButton, IonCard, IonCardContent, IonContent, IonInput, IonPage, IonSpinner } from '@ionic/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import PageBackButton from '../components/PageBackButton';
+import PageHeader from '../components/PageHeader';
 import { getErrorMessage } from '../services/api';
 import { useAuth } from '../useAuth';
 import './ProfilePage.css';
 
 const ProfilePage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user, loading, logout, updateName } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState('');
@@ -53,14 +41,7 @@ const ProfilePage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>{t('profile.title')}</IonTitle>
-          <IonButtons slot="end">
-            <PageBackButton />
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
+      <PageHeader title={t('profile.title')} />
       <IonContent className="ion-padding">
         {loading && <IonSpinner name="crescent" aria-label={t('profile.loading')} />}
         {!loading && !user && (

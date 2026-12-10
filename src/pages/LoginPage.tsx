@@ -1,27 +1,16 @@
-import {
-  IonButton,
-  IonButtons,
-  IonCard,
-  IonCardContent,
-  IonContent,
-  IonHeader,
-  IonInput,
-  IonPage,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/react';
+import { IonButton, IonCard, IonCardContent, IonContent, IonInput, IonPage } from '@ionic/react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import GoogleLoginButton from '../components/GoogleLoginButton';
-import PageBackButton from '../components/PageBackButton';
+import PageHeader from '../components/PageHeader';
 import { getErrorMessage } from '../services/api';
 import { useAuth } from '../useAuth';
 import './LoginPage.css';
 
 const LoginPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { login, loginWithGoogle, register } = useAuth();
   const navigate = useNavigate();
   const [isRegistering, setIsRegistering] = useState(false);
@@ -65,17 +54,7 @@ const LoginPage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>{t('login.title')}</IonTitle>
-          <IonButtons slot="end">
-            <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
-              {i18n.language.startsWith('de') ? 'DE' : 'EN'}
-            </IonButton>
-            <PageBackButton />
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
+      <PageHeader title={t('login.title')} />
       <IonContent fullscreen>
         <div className="login-container">
           <IonCard className="login-card">

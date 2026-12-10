@@ -1,8 +1,49 @@
 .favorite-card {
+  margin: 12px 0 16px;
+  border: 1px solid rgb(31 41 55 / 9%);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgb(31 41 55 / 7%);
   cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+  --background: var(--app-color-neutral-light);
+  --color: var(--app-color-neutral-dark);
+}
+
+.favorite-card:active {
+  transform: scale(0.99);
+  box-shadow: 0 2px 10px rgb(31 41 55 / 10%);
+}
+
+.favorite-card ion-card-content {
+  padding: 18px;
+}
+
+.favorite-card h2 {
+  margin: 0 0 8px;
+  color: var(--app-color-neutral-dark);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.favorite-card p {
+  margin: 6px 0;
+  color: #59635b;
+  line-height: 1.45;
+}
+
+.favorite-card ion-button {
+  --border-radius: 14px;
+  margin: 8px 0 0;
 }
 
 .favorite-card:focus-visible {
   outline: 3px solid var(--app-color-primary);
   outline-offset: 3px;
+}
+
+.favorites-content {
+  --background: var(--app-color-neutral-light);
 }

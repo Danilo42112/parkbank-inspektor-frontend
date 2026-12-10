@@ -1,28 +1,15 @@
-import {
-  IonButton,
-  IonButtons,
-  IonCheckbox,
-  IonContent,
-  IonHeader,
-  IonInput,
-  IonItem,
-  IonLabel,
-  IonPage,
-  IonTextarea,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/react';
+import { IonButton, IonCheckbox, IonContent, IonInput, IonItem, IonLabel, IonPage, IonTextarea } from '@ionic/react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import PageBackButton from '../components/PageBackButton';
+import PageHeader from '../components/PageHeader';
 import { getErrorMessage } from '../services/api';
 import { createBench, uploadBenchPhoto } from '../services/parkbankService';
 import { useAuth } from '../useAuth';
 
 const AddBenchPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const photoInput = useRef<HTMLInputElement>(null);
@@ -85,17 +72,7 @@ const AddBenchPage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>{t('add.title')}</IonTitle>
-          <IonButtons slot="end">
-            <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
-              {i18n.language.startsWith('de') ? 'DE' : 'EN'}
-            </IonButton>
-            <PageBackButton />
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
+      <PageHeader title={t('add.title')} />
       <IonContent className="ion-padding">
         {!user ? (
           <>

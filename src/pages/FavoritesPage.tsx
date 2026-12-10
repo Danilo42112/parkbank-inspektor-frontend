@@ -1,27 +1,16 @@
-import {
-  IonButton,
-  IonButtons,
-  IonCard,
-  IonCardContent,
-  IonContent,
-  IonHeader,
-  IonPage,
-  IonSpinner,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/react';
+import { IonButton, IonCard, IonCardContent, IonContent, IonPage, IonSpinner } from '@ionic/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import PageBackButton from '../components/PageBackButton';
+import PageHeader from '../components/PageHeader';
 import { getErrorMessage } from '../services/api';
 import { listFavorites, setFavorite, type FavoriteListResponse } from '../services/parkbankService';
 import { useAuth } from '../useAuth';
 import './FavoritesPage.css';
 
 const FavoritesPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [favorites, setFavorites] = useState<FavoriteListResponse['favorites']>([]);
@@ -58,18 +47,8 @@ const FavoritesPage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>{t('favorites.title')}</IonTitle>
-          <IonButtons slot="end">
-            <IonButton onClick={() => i18n.changeLanguage(i18n.language.startsWith('de') ? 'en' : 'de')}>
-              {i18n.language.startsWith('de') ? 'DE' : 'EN'}
-            </IonButton>
-            <PageBackButton />
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent className="ion-padding">
+      <PageHeader title={t('favorites.title')} />
+      <IonContent className="ion-padding favorites-content">
         {!user && (
           <p>
             <a href="/login">{t('favorites.loginRequired')}</a>

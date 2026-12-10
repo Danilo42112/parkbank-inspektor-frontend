@@ -1,27 +1,14 @@
-import { IonButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonContent, IonPage } from '@ionic/react';
 import { useTranslation } from 'react-i18next';
 
-import PageBackButton from '../components/PageBackButton';
+import PageHeader from '../components/PageHeader';
 
 const LeaderboardPage: React.FC = () => {
-  const { t, i18n } = useTranslation();
-
-  const toggleLanguage = () => {
-    i18n.changeLanguage(i18n.language === 'de' ? 'en' : 'de');
-  };
+  const { t } = useTranslation();
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>{t('leaderboard.title')}</IonTitle>
-
-          <IonButtons slot="end">
-            <IonButton onClick={toggleLanguage}>{i18n.language.toUpperCase()}</IonButton>
-            <PageBackButton />
-          </IonButtons>
-        </IonToolbar>
-      </IonHeader>
+      <PageHeader title={t('leaderboard.title')} />
 
       <IonContent className="ion-padding">{t('leaderboard.unavailable')}</IonContent>
     </IonPage>

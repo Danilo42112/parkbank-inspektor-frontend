@@ -8,41 +8,6 @@
   width: 100%;
 }
 
-.map-header {
-  position: absolute;
-
-  top: 5px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  width: 90vw;
-  max-width: 320px;
-
-  z-index: 1000;
-
-  box-shadow: none;
-}
-
-.map-toolbar {
-  --background: var(--app-color-primary);
-
-  --border-style: none;
-
-  border-radius: 16px;
-
-  box-shadow: 0 4px 16px rgb(31 41 55 / 18%);
-  color: var(--app-color-neutral-light);
-}
-
-.map-toolbar ion-title {
-  text-align: center;
-  font-size: clamp(0.7rem, 6vw, 1.3rem);
-  font-weight: 700;
-  color: var(--app-color-neutral-light);
-}
-
-
 .leaflet-bottom.leaflet-right .leaflet-control-zoom {
   margin-bottom: 74px;
 }
@@ -52,43 +17,186 @@
   color: var(--app-color-neutral-dark);
 }
 
-.map-search-panel {
+.map-search-overlay {
   position: absolute;
-  z-index: 1000;
-  top: 76px;
-  left: 5%;
-  width: 90%;
-  max-width: 420px;
-  padding: 8px 12px;
-  border-radius: 14px;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
   background: var(--app-color-neutral-light);
   color: var(--app-color-neutral-dark);
-  box-shadow: 0 2px 12px rgb(31 41 55 / 18%);
 }
 
-.map-search-heading {
+.map-search-topbar {
   display: flex;
-  min-height: 36px;
+  gap: 8px;
+  align-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+}
+
+.map-search-back {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-color-neutral-dark);
+  cursor: pointer;
+}
+
+.map-search-back ion-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.map-search-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  --background: #f0f1ee;
+  --border-radius: 24px;
+  --box-shadow: none;
+  --color: var(--app-color-neutral-dark);
+  --placeholder-color: #68716b;
+  --icon-color: var(--app-color-neutral-dark);
+  --clear-button-color: var(--app-color-neutral-dark);
+  --height: 50px;
+}
+
+.map-search-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 16px 12px;
+  border-bottom: 1px solid rgb(31 41 55 / 10%);
+}
+
+.map-search-filter {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid rgb(31 41 55 / 20%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-color-neutral-dark);
+  font: inherit;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.map-search-filter.is-selected {
+  border-color: var(--app-color-primary);
+  background: var(--app-color-secondary);
+  color: var(--app-color-primary);
+}
+
+.map-search-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.map-search-status {
+  display: flex;
+  min-height: 48px;
   align-items: center;
   justify-content: space-between;
-  color: var(--app-color-neutral-dark);
+  color: #68716b;
+  font-size: 0.86rem;
 }
 
-.map-search-heading ion-button {
-  --color: var(--app-color-neutral-dark);
-  margin: 0;
+.map-search-status ion-spinner,
+.map-search-result-meta ion-spinner {
+  width: 18px;
+  height: 18px;
 }
 
-.map-search-panel ion-input {
-  --color: var(--app-color-neutral-dark);
-  --placeholder-color: #5b6470;
-}
-
-.map-search-panel ion-item {
-  --background: transparent;
-  --min-height: 36px;
-  --color: var(--app-color-neutral-dark);
+.map-search-alert {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff0ed;
+  color: #8a3325;
   font-size: 0.9rem;
+}
+
+.map-search-empty {
+  padding: 32px 12px;
+  color: #68716b;
+  text-align: center;
+}
+
+.map-search-result {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 44px minmax(0, 1fr) 18px;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid rgb(31 41 55 / 10%);
+  background: transparent;
+  color: var(--app-color-neutral-dark);
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-search-result:active {
+  background: rgb(45 90 39 / 6%);
+}
+
+.map-search-pin {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--app-color-secondary);
+  color: var(--app-color-primary);
+}
+
+.map-search-pin ion-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.map-search-result-info {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.map-search-result-title {
+  overflow: hidden;
+  font-size: 0.98rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-search-result-meta,
+.map-search-result-description {
+  overflow: hidden;
+  color: #68716b;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-search-result-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.map-search-chevron {
+  width: 18px;
+  height: 18px;
+  color: #879089;
 }
 
 .bench-marker-icon {
