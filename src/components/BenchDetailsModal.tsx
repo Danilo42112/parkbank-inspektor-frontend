@@ -1,5 +1,5 @@
 import { IonButton, IonContent, IonIcon, IonItem, IonLabel, IonModal, IonSpinner, IonTextarea } from '@ionic/react';
-import { addOutline, closeOutline, removeOutline } from 'ionicons/icons';
+import { addOutline, closeOutline, navigateOutline, removeOutline } from 'ionicons/icons';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,6 +21,7 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   selectedBench: Bench | null;
+  userPosition: [number, number] | null;
 }
 
 interface PhotoOffset {
@@ -43,7 +44,7 @@ interface ViewerGesture {
   resetOnTap: boolean;
 }
 
-const BenchDetailsModal: React.FC<Props> = ({ isOpen, onClose, selectedBench }) => {
+const BenchDetailsModal: React.FC<Props> = ({ isOpen, onClose, selectedBench, userPosition }) => {
   const { t } = useTranslation();
   const { user } = useAuth();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -101,6 +102,10 @@ const BenchDetailsModal: React.FC<Props> = ({ isOpen, onClose, selectedBench }) 
   }, [selectedBench, t, user]);
 
   const bench = selectedBench && benchDetails?.id === selectedBench.id ? benchDetails : selectedBench;
+  const directionsUrl = new URL('https://www.google.com/maps/dir/');
+  directionsUrl.searchParams.set('api', '1');
+  if (userPosition) directionsUrl.searchParams.set('origin', userPosition.join(','));
+  if (bench) directionsUrl.searchParams.set('destination', `${bench.latitude},${bench.longitude}`);
 
   useEffect(() => {
     if (!isOpen || !selectedBench) return;
@@ -378,6 +383,17 @@ const BenchDetailsModal: React.FC<Props> = ({ isOpen, onClose, selectedBench }) 
               <p>
                 {bench.latitude.toFixed(5)}, {bench.longitude.toFixed(5)}
               </p>
+              <IonButton
+                className="bench-directions-button"
+                color="primary"
+                expand="block"
+                href={directionsUrl.toString()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IonIcon slot="start" icon={navigateOutline} />
+                {t('bench.directions')}
+              </IonButton>
               <IonButton
                 expand="block"
                 fill="outline"

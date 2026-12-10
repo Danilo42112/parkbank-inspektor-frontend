@@ -34,6 +34,7 @@
     "cleanliness": "Cleanliness",
     "reviews": "Reviews",
     "ranking": "Ranking",
+    "directions": "Get directions in Google Maps",
     "comment": "Comment",
     "photoAlt": "Photo of {{name}}",
     "ratingLabel": "{{criterion}}: {{rating}} out of 5 stars"

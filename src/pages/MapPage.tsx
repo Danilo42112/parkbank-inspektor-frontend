@@ -242,6 +242,7 @@ const MapPage: React.FC = () => {
           isOpen={selectedBench !== null}
           selectedBench={selectedBench}
           onClose={() => setSelectedBench(null)}
+          userPosition={userPosition}
         />
       </IonContent>
     </IonPage>

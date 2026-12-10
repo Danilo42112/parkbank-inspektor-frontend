@@ -34,6 +34,7 @@
     "cleanliness": "Sauberkeit",
     "reviews": "Bewertungen",
     "ranking": "Platzierung",
+    "directions": "Route mit Google Maps",
     "comment": "Kommentar",
     "photoAlt": "Foto von {{name}}",
     "ratingLabel": "{{criterion}}: {{rating}} von 5 Sternen"
